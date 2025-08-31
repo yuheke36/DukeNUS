@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duke-NUS PhD in CTS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+        .presentation-container {
+            width: 100%;
+            max-width: 900px;
+            height: 100%;
+            max-height: 600px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+        .slide {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+            display: flex;
+        }
+        .slide-content {
+            width: 100%;
+            max-width: 700px;
+            text-align: left;
+        }
+        .slide-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .slide-subtitle {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+        .slide-list {
+            margin-top: 1rem;
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+        .slide-list li {
+            font-size: 1.125rem;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+        }
+        .nav-button {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: white;
+            background-color: #4f46e5;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .nav-button:hover {
+            background-color: #4338ca;
+        }
+        .nav-button:active {
+            transform: scale(0.98);
+        }
+        .nav-button.disabled {
+            background-color: #a1a1aa;
+            cursor: not-allowed;
+        }
+        .slide-indicator {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+        @media (max-width: 768px) {
+            .presentation-container {
+                height: auto;
+                padding-bottom: 5rem;
+            }
+            .slide {
+                padding: 1.5rem;
+            }
+            .slide-title {
+                font-size: 1.75rem;
+            }
+            .slide-subtitle {
+                font-size: 1.25rem;
+            }
+            .slide-list li {
+                font-size: 1rem;
+            }
+            .navigation {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                border-top-left-radius: 1.5rem;
+                border-top-right-radius: 1.5rem;
+                z-index: 10;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <!-- Slides Container -->
+        <div id="slides-container" class="flex-grow flex flex-col justify-center items-center p-8 overflow-y-auto">
+            
+            <!-- Slide 1 -->
+            <div id="slide-1" class="slide active">
+                <div class="slide-content text-center">
+                    <h1 class="slide-title">Duke-NUS PhD in Clinical and Translational Sciences (CTS)</h1>
+                    <h2 class="slide-subtitle">An Overview of the Programme Structure, Audience, and Requirements</h2>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div id="slide-2" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Who Is It For</h2>
+                    <ul class="slide-list">
+                        <li>Clinician-scientists (medical doctors)</li>
+                        <li>Allied health professionals (nurses, pharmacists, physiotherapists)</li>
+                        <li>Biomedical/health science graduates (with MSc or equivalent)</li>
+                        <li>Healthcare administrators or industry professionals focused on regulatory science, clinical trials, and medical affairs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div id="slide-3" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Entry Requirements</h2>
+                    <ul class="slide-list">
+                        <li>Good honours (minimum second upper) or master's in a relevant field</li>
+                        <li>Research experience is preferred</li>
+                        <li>Demonstrated interest in clinical/translational research</li>
+                        <li>English proficiency (TOEFL/IELTS) if needed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div id="slide-4" class="slide hidden">
+                <div class="slide-content text-center">
+                    <h2 class="slide-title">Programme Duration</h2>
+                    <p class="slide-subtitle">Full-time, 4 to 5 years</p>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div id="slide-5" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Curriculum Overview (Year 1)</h2>
+                    <ul class="slide-list">
+                        <li>Core Courses: GMS6811 (Clinical Research), GMS6812 (Precision Medicine)</li>
+                        <li>Journal Club (GMS6810) starts</li>
+                        <li>Good Clinical Practice (GCP) training</li>
+                        <li>Protocol submission & thesis mentor identification</li>
+                        <li>PhD Qualifying Exam (PQE)</li>
+                        <li>Thesis Advisory Committee (TAC) formation</li>
+                        <li>Research grant application</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 6 -->
+            <div id="slide-6" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Curriculum Overview (Year 2)</h2>
+                    <ul class="slide-list">
+                        <li>Core Course: GMS6813 (Biostatistics)</li>
+                        <li>Journal Club continues</li>
+                        <li>Study Initiation Visit (SIV)</li>
+                        <li>Thesis research initiation</li>
+                        <li>IRB meeting attendance (at least 2)</li>
+                        <li>Regular TAC meetings</li>
+                        <li>Ongoing workshops and forums</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div id="slide-7" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Curriculum Overview (Years 3-5)</h2>
+                    <ul class="slide-list">
+                        <li>Journal Club continues</li>
+                        <li>Research deliverables</li>
+                        <li>Grant review committee attendance (2 meetings) and participation (2 applications)</li>
+                        <li>Additional IRB meetings (2 more)</li>
+                        <li>Thesis writing and oral defense</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div id="slide-8" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Key Progression Milestones</h2>
+                    <ul class="slide-list">
+                        <li><span class="font-semibold">Year 1:</span> Complete coursework, pass PQE, submit protocol, and form TAC</li>
+                        <li><span class="font-semibold">Year 2:</span> Complete biostatistics, start thesis, engage IRB and TAC</li>
+                        <li><span class="font-semibold">Years 3-5:</span> Maintain research progress, meet committee expectations, review grants, and defend thesis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div id="slide-9" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Tuition and Funding</h2>
+                    <ul class="slide-list">
+                        <li>Annual tuition: SGD 28,840</li>
+                        <li>Self-funded by default</li>
+                        <li>Scholarships/fellowships encouraged for support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div id="slide-10" class="slide hidden">
+                <div class="slide-content">
+                    <h2 class="slide-title">Summary</h2>
+                    <ul class="slide-list">
+                        <li>Targeted at healthcare and science professionals</li>
+                        <li>Structured, milestone-driven curriculum</li>
+                        <li>Emphasis on translational research skills</li>
+                        <li>Clear requirements for academic progression and graduation</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="navigation">
+            <button id="prevBtn" class="nav-button disabled">Previous</button>
+            <span id="slideIndicator" class="slide-indicator">Slide 1 of 10</span>
+            <button id="nextBtn" class="nav-button">Next</button>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideIndicator = document.getElementById('slideIndicator');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            const updateSlide = () => {
+                slides.forEach((slide, index) => {
+                    slide.classList.remove('active');
+                    slide.classList.add('hidden');
+                    if (index === currentSlide) {
+                        slide.classList.remove('hidden');
+                        slide.classList.add('active');
+                    }
+                });
+                
+                // Update navigation buttons
+                if (currentSlide === 0) {
+                    prevBtn.classList.add('disabled');
+                } else {
+                    prevBtn.classList.remove('disabled');
+                }
+
+                if (currentSlide === totalSlides - 1) {
+                    nextBtn.classList.add('disabled');
+                } else {
+                    nextBtn.classList.remove('disabled');
+                }
+
+                // Update slide indicator
+                slideIndicator.textContent = `Slide ${currentSlide + 1} of ${totalSlides}`;
+            };
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+
+            // Initial state
+            updateSlide();
+        });
+    </script>
+
+</body>
+</html>
